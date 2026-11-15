@@ -1,0 +1,15 @@
+{
+  "mission_duration_seconds": 253.26134538100087,
+  "estimated_manual_effort_hours": 30.0,
+  "human_review_hours": 2.7,
+  "compute_cost_usd": 0.15,
+  "model_cost_usd": 0.0,
+  "mission_charge_usd": 0.0,
+  "total_mission_cost_usd": 0.15,
+  "human_review_cost_usd": 216.0,
+  "total_customer_cost_usd": 216.15,
+  "estimated_labor_value_usd": 2400.0,
+  "economic_multiplier": 11.1,
+  "loaded_hourly_rate_usd": 80.0,
+  "tier": "community"
+}

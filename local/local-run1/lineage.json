@@ -1,0 +1,149 @@
+{
+  "mission_id": "71c1550397ba",
+  "kind": "analyze",
+  "started_at_epoch": 1794660310.7364063,
+  "source": {
+    "path": "diabetic_data.csv",
+    "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "format": "csv"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "avaloka_mission_id": "71c1550397ba"
+  },
+  "transformations": [
+    {
+      "op": "drop_constant_columns",
+      "columns": [
+        "examide",
+        "citoglipton"
+      ]
+    },
+    {
+      "op": "strip_whitespace",
+      "columns": [
+        "race",
+        "gender",
+        "age",
+        "weight",
+        "payer_code",
+        "medical_specialty",
+        "diag_1",
+        "diag_2",
+        "diag_3",
+        "max_glu_serum",
+        "A1Cresult",
+        "metformin",
+        "repaglinide",
+        "nateglinide",
+        "chlorpropamide",
+        "glimepiride",
+        "acetohexamide",
+        "glipizide",
+        "glyburide",
+        "tolbutamide",
+        "pioglitazone",
+        "rosiglitazone",
+        "acarbose",
+        "miglitol",
+        "troglitazone",
+        "tolazamide",
+        "insulin",
+        "glyburide-metformin",
+        "glipizide-metformin",
+        "glimepiride-pioglitazone",
+        "metformin-rosiglitazone",
+        "metformin-pioglitazone",
+        "change",
+        "diabetesMed",
+        "readmitted"
+      ]
+    }
+  ],
+  "work_units": [
+    {
+      "firefly": "data_scout",
+      "human_role": "Data analyst",
+      "output": "Profiled 50 columns x 101766 rows; quality score 96/100 with 2 issues flagged.",
+      "manual_minutes": 345,
+      "compute_cost_usd": 0.002886,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 4.81,
+      "notes": "",
+      "metadata": {
+        "quality_score": 96,
+        "n_issues": 2
+      }
+    },
+    {
+      "firefly": "sampling_specialist",
+      "human_role": "Data scientist",
+      "output": "Working sample: 50,000 rows (random). 101,766 rows exceeds 100,000; a random sample of 50,000 rows (seed=42) gives a representative, reproducible working set.",
+      "manual_minutes": 30.0,
+      "compute_cost_usd": 3.1e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0511,
+      "notes": "",
+      "metadata": {
+        "sampled": true,
+        "strategy": "random"
+      }
+    },
+    {
+      "firefly": "data_engineer",
+      "human_role": "Data engineer",
+      "output": "Applied 2 documented transformations; wrote transformed_dataset.parquet (50000x48) + reproducible analysis.py / analysis.ipynb.",
+      "manual_minutes": 490,
+      "compute_cost_usd": 0.00058,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.9666,
+      "notes": "",
+      "metadata": {
+        "n_transformations": 2
+      }
+    },
+    {
+      "firefly": "analysis_planner",
+      "human_role": "Senior data scientist",
+      "output": "Planned task='exploratory_analysis' with 0 candidate(s); split='none'; 1 human approval gate(s).",
+      "manual_minutes": 60.0,
+      "compute_cost_usd": 2.1e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0353,
+      "notes": "",
+      "metadata": {
+        "task": "exploratory_analysis",
+        "n_candidates": 0
+      }
+    },
+    {
+      "firefly": "validator",
+      "human_role": "Model-risk specialist",
+      "output": "Validation verdict='pass'; 1 checks; max safe deployment level 1.",
+      "manual_minutes": 260,
+      "compute_cost_usd": 0.0,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0003,
+      "notes": "",
+      "metadata": {
+        "verdict": "pass",
+        "max_level": 1
+      }
+    }
+  ],
+  "outputs": [
+    "analysis.ipynb",
+    "analysis.py",
+    "assumptions.yaml",
+    "data_quality.json",
+    "executive_report.html",
+    "goal_analysis.json",
+    "planner_graph.json",
+    "technical_report.html",
+    "transformed_dataset.parquet",
+    "validation_report.json",
+    "workload.json"
+  ]
+}

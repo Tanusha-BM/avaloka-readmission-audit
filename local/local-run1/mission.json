@@ -1,0 +1,125 @@
+{
+  "mission_id": "71c1550397ba",
+  "kind": "analyze",
+  "goal": "What percentage of patients were readmitted within 30 days, and which factors are most associated with it?",
+  "data_source": "diabetic_data.csv",
+  "output_dir": "local-run1",
+  "task": "exploratory_analysis",
+  "workload": {
+    "lane": "sampled_online",
+    "n_rows": 101617,
+    "n_bytes": 19159383,
+    "estimated": true,
+    "rationale": "101,617 rows / 18.3 MB is large for instant full analysis; a stratified sample gives a faithful answer now.",
+    "spoken": "This is sizeable \u2014 ~101,617 rows. I'll give you a statistically honest sampled read immediately, and when you want the whole dataset I can run the full pass as a swarm on Apache Ray (`avaloka batch`).",
+    "recommend_batch": true
+  },
+  "verdict": "pass",
+  "max_safe_deployment_level": 1,
+  "economics": {
+    "mission_duration_seconds": 5.940495507000151,
+    "estimated_manual_effort_hours": 21.75,
+    "human_review_hours": 1.96,
+    "compute_cost_usd": 0.0,
+    "model_cost_usd": 0.0,
+    "mission_charge_usd": 0.0,
+    "total_mission_cost_usd": 0.0,
+    "human_review_cost_usd": 156.8,
+    "total_customer_cost_usd": 156.8,
+    "estimated_labor_value_usd": 1740.0,
+    "economic_multiplier": 11.1,
+    "loaded_hourly_rate_usd": 80.0,
+    "tier": "community"
+  },
+  "fireflies": [
+    {
+      "firefly": "data_scout",
+      "human_role": "Data analyst",
+      "output": "Profiled 50 columns x 101766 rows; quality score 96/100 with 2 issues flagged.",
+      "manual_minutes": 345,
+      "compute_cost_usd": 0.002886,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 4.81,
+      "notes": "",
+      "metadata": {
+        "quality_score": 96,
+        "n_issues": 2
+      }
+    },
+    {
+      "firefly": "sampling_specialist",
+      "human_role": "Data scientist",
+      "output": "Working sample: 50,000 rows (random). 101,766 rows exceeds 100,000; a random sample of 50,000 rows (seed=42) gives a representative, reproducible working set.",
+      "manual_minutes": 30.0,
+      "compute_cost_usd": 3.1e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0511,
+      "notes": "",
+      "metadata": {
+        "sampled": true,
+        "strategy": "random"
+      }
+    },
+    {
+      "firefly": "data_engineer",
+      "human_role": "Data engineer",
+      "output": "Applied 2 documented transformations; wrote transformed_dataset.parquet (50000x48) + reproducible analysis.py / analysis.ipynb.",
+      "manual_minutes": 490,
+      "compute_cost_usd": 0.00058,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.9666,
+      "notes": "",
+      "metadata": {
+        "n_transformations": 2
+      }
+    },
+    {
+      "firefly": "analysis_planner",
+      "human_role": "Senior data scientist",
+      "output": "Planned task='exploratory_analysis' with 0 candidate(s); split='none'; 1 human approval gate(s).",
+      "manual_minutes": 60.0,
+      "compute_cost_usd": 2.1e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0353,
+      "notes": "",
+      "metadata": {
+        "task": "exploratory_analysis",
+        "n_candidates": 0
+      }
+    },
+    {
+      "firefly": "validator",
+      "human_role": "Model-risk specialist",
+      "output": "Validation verdict='pass'; 1 checks; max safe deployment level 1.",
+      "manual_minutes": 260,
+      "compute_cost_usd": 0.0,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0003,
+      "notes": "",
+      "metadata": {
+        "verdict": "pass",
+        "max_level": 1
+      }
+    },
+    {
+      "firefly": "reporter",
+      "human_role": "Analyst / consultant",
+      "output": "Wrote executive & technical reports, assumptions, lineage, environment lock and README.",
+      "manual_minutes": 120.0,
+      "compute_cost_usd": 3.5e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0589,
+      "notes": "",
+      "metadata": {}
+    }
+  ],
+  "budget": {
+    "limit_usd": null,
+    "spent_usd": 0.0036
+  },
+  "goal_analysis": {
+    "kind": "correlation",
+    "status": "answered",
+    "scope": "Sample of 50,000 working rows"
+  }
+}

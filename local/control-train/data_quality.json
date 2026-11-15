@@ -1,0 +1,596 @@
+{
+  "dataset": {
+    "source": "app/sample_data/healthcare_dataset.csv",
+    "format": "csv",
+    "sha256": "3ce69b02576bca329e39eb46ca5f39f895e69ce085ed90274bcef99ccbdbb3d8",
+    "n_rows": 55500,
+    "n_cols": 15,
+    "delimiter": ","
+  },
+  "columns": [
+    {
+      "name": "Name",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 49992,
+      "unique_pct": 0.9008,
+      "top_values": [
+        {
+          "value": "DAvId muNoZ",
+          "count": 3
+        },
+        {
+          "value": "Cody BurNett",
+          "count": 2
+        },
+        {
+          "value": "roDNEy Shaw",
+          "count": 2
+        },
+        {
+          "value": "grEGorY smitH",
+          "count": 2
+        },
+        {
+          "value": "MelisSA coOk",
+          "count": 2
+        },
+        {
+          "value": "MiCHael LeE",
+          "count": 2
+        },
+        {
+          "value": "pETEr bakER",
+          "count": 2
+        },
+        {
+          "value": "TInA THompsoN",
+          "count": 2
+        },
+        {
+          "value": "mrS. gabRieLa piTTmAn",
+          "count": 2
+        },
+        {
+          "value": "EmiLY CALlahAN",
+          "count": 2
+        }
+      ],
+      "sample_values": [
+        "Bobby JacksOn",
+        "LesLie TErRy",
+        "DaNnY sMitH",
+        "andrEw waTtS",
+        "adrIENNE bEll"
+      ]
+    },
+    {
+      "name": "Age",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 77,
+      "unique_pct": 0.0014,
+      "stats": {
+        "min": 13.0,
+        "max": 89.0,
+        "mean": 51.539459,
+        "median": 52.0,
+        "std": 19.602454,
+        "p25": 35.0,
+        "p75": 68.0,
+        "skew": -0.0057,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        30,
+        62,
+        76,
+        28,
+        43
+      ]
+    },
+    {
+      "name": "Gender",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unique_pct": 0.0,
+      "top_values": [
+        {
+          "value": "Male",
+          "count": 27774
+        },
+        {
+          "value": "Female",
+          "count": 27726
+        }
+      ],
+      "sample_values": [
+        "Male",
+        "Male",
+        "Female",
+        "Female",
+        "Female"
+      ]
+    },
+    {
+      "name": "Blood Type",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 8,
+      "unique_pct": 0.0001,
+      "top_values": [
+        {
+          "value": "A-",
+          "count": 6969
+        },
+        {
+          "value": "A+",
+          "count": 6956
+        },
+        {
+          "value": "AB+",
+          "count": 6947
+        },
+        {
+          "value": "AB-",
+          "count": 6945
+        },
+        {
+          "value": "B+",
+          "count": 6945
+        },
+        {
+          "value": "B-",
+          "count": 6944
+        },
+        {
+          "value": "O+",
+          "count": 6917
+        },
+        {
+          "value": "O-",
+          "count": 6877
+        }
+      ],
+      "sample_values": [
+        "B-",
+        "A+",
+        "A-",
+        "O+",
+        "AB+"
+      ]
+    },
+    {
+      "name": "Medical Condition",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 6,
+      "unique_pct": 0.0001,
+      "top_values": [
+        {
+          "value": "Arthritis",
+          "count": 9308
+        },
+        {
+          "value": "Diabetes",
+          "count": 9304
+        },
+        {
+          "value": "Hypertension",
+          "count": 9245
+        },
+        {
+          "value": "Obesity",
+          "count": 9231
+        },
+        {
+          "value": "Cancer",
+          "count": 9227
+        },
+        {
+          "value": "Asthma",
+          "count": 9185
+        }
+      ],
+      "sample_values": [
+        "Cancer",
+        "Obesity",
+        "Obesity",
+        "Diabetes",
+        "Cancer"
+      ]
+    },
+    {
+      "name": "Date of Admission",
+      "dtype": "object",
+      "role": "datetime",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 1827,
+      "unique_pct": 0.0329,
+      "sample_values": [
+        "2024-01-31",
+        "2019-08-20",
+        "2022-09-22",
+        "2020-11-18",
+        "2022-09-19"
+      ]
+    },
+    {
+      "name": "Doctor",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 40341,
+      "unique_pct": 0.7269,
+      "top_values": [
+        {
+          "value": "Michael Smith",
+          "count": 27
+        },
+        {
+          "value": "John Smith",
+          "count": 22
+        },
+        {
+          "value": "Robert Smith",
+          "count": 22
+        },
+        {
+          "value": "Michael Johnson",
+          "count": 20
+        },
+        {
+          "value": "James Smith",
+          "count": 20
+        },
+        {
+          "value": "Robert Johnson",
+          "count": 19
+        },
+        {
+          "value": "David Smith",
+          "count": 19
+        },
+        {
+          "value": "Michael Williams",
+          "count": 18
+        },
+        {
+          "value": "John Johnson",
+          "count": 17
+        },
+        {
+          "value": "Christopher Smith",
+          "count": 17
+        }
+      ],
+      "sample_values": [
+        "Matthew Smith",
+        "Samantha Davies",
+        "Tiffany Mitchell",
+        "Kevin Wells",
+        "Kathleen Hanna"
+      ]
+    },
+    {
+      "name": "Hospital",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 39876,
+      "unique_pct": 0.7185,
+      "top_values": [
+        {
+          "value": "LLC Smith",
+          "count": 44
+        },
+        {
+          "value": "Ltd Smith",
+          "count": 39
+        },
+        {
+          "value": "Johnson PLC",
+          "count": 38
+        },
+        {
+          "value": "Smith Ltd",
+          "count": 37
+        },
+        {
+          "value": "Smith PLC",
+          "count": 36
+        },
+        {
+          "value": "Smith Group",
+          "count": 36
+        },
+        {
+          "value": "Johnson Inc",
+          "count": 35
+        },
+        {
+          "value": "Smith Inc",
+          "count": 34
+        },
+        {
+          "value": "Group Smith",
+          "count": 32
+        },
+        {
+          "value": "Smith LLC",
+          "count": 32
+        }
+      ],
+      "sample_values": [
+        "Sons and Miller",
+        "Kim Inc",
+        "Cook PLC",
+        "Hernandez Rogers and Vang,",
+        "White-White"
+      ]
+    },
+    {
+      "name": "Insurance Provider",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 5,
+      "unique_pct": 0.0001,
+      "top_values": [
+        {
+          "value": "Cigna",
+          "count": 11249
+        },
+        {
+          "value": "Medicare",
+          "count": 11154
+        },
+        {
+          "value": "UnitedHealthcare",
+          "count": 11125
+        },
+        {
+          "value": "Blue Cross",
+          "count": 11059
+        },
+        {
+          "value": "Aetna",
+          "count": 10913
+        }
+      ],
+      "sample_values": [
+        "Blue Cross",
+        "Medicare",
+        "Aetna",
+        "Medicare",
+        "Aetna"
+      ]
+    },
+    {
+      "name": "Billing Amount",
+      "dtype": "float64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 50000,
+      "unique_pct": 0.9009,
+      "stats": {
+        "min": -2008.4921398591305,
+        "max": 52764.276736469175,
+        "mean": 25539.316097,
+        "median": 25538.069376,
+        "std": 14211.454431,
+        "p25": 13241.224652365136,
+        "p75": 37820.508435784795,
+        "skew": -0.001,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        18856.281305978155,
+        33643.327286577885,
+        27955.096078842456,
+        37909.78240987528,
+        14238.317813937623
+      ]
+    },
+    {
+      "name": "Room Number",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 400,
+      "unique_pct": 0.0072,
+      "stats": {
+        "min": 101.0,
+        "max": 500.0,
+        "mean": 301.134829,
+        "median": 302.0,
+        "std": 115.243069,
+        "p25": 202.0,
+        "p75": 401.0,
+        "skew": -0.0112,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        328,
+        265,
+        205,
+        450,
+        458
+      ]
+    },
+    {
+      "name": "Admission Type",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_pct": 0.0001,
+      "top_values": [
+        {
+          "value": "Elective",
+          "count": 18655
+        },
+        {
+          "value": "Urgent",
+          "count": 18576
+        },
+        {
+          "value": "Emergency",
+          "count": 18269
+        }
+      ],
+      "sample_values": [
+        "Urgent",
+        "Emergency",
+        "Emergency",
+        "Elective",
+        "Urgent"
+      ]
+    },
+    {
+      "name": "Discharge Date",
+      "dtype": "object",
+      "role": "datetime",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 1856,
+      "unique_pct": 0.0334,
+      "sample_values": [
+        "2024-02-02",
+        "2019-08-26",
+        "2022-10-07",
+        "2020-12-18",
+        "2022-10-09"
+      ]
+    },
+    {
+      "name": "Medication",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 5,
+      "unique_pct": 0.0001,
+      "top_values": [
+        {
+          "value": "Lipitor",
+          "count": 11140
+        },
+        {
+          "value": "Ibuprofen",
+          "count": 11127
+        },
+        {
+          "value": "Aspirin",
+          "count": 11094
+        },
+        {
+          "value": "Paracetamol",
+          "count": 11071
+        },
+        {
+          "value": "Penicillin",
+          "count": 11068
+        }
+      ],
+      "sample_values": [
+        "Paracetamol",
+        "Ibuprofen",
+        "Aspirin",
+        "Ibuprofen",
+        "Penicillin"
+      ]
+    },
+    {
+      "name": "Test Results",
+      "dtype": "object",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_pct": 0.0001,
+      "top_values": [
+        {
+          "value": "Abnormal",
+          "count": 18627
+        },
+        {
+          "value": "Normal",
+          "count": 18517
+        },
+        {
+          "value": "Inconclusive",
+          "count": 18356
+        }
+      ],
+      "sample_values": [
+        "Normal",
+        "Inconclusive",
+        "Normal",
+        "Abnormal",
+        "Abnormal"
+      ]
+    }
+  ],
+  "quality": {
+    "score": 88,
+    "n_rows": 55500,
+    "n_cols": 15,
+    "duplicate_rows": 534,
+    "constant_columns": [],
+    "high_missing_columns": [],
+    "high_cardinality_columns": [
+      "Name"
+    ],
+    "id_columns": [],
+    "issues": [
+      {
+        "severity": "medium",
+        "column": null,
+        "kind": "duplicate_rows",
+        "detail": "534 duplicate rows (1.0%)."
+      },
+      {
+        "severity": "medium",
+        "column": "Name",
+        "kind": "high_cardinality",
+        "detail": "49992 distinct values (90.1%)."
+      }
+    ]
+  },
+  "correlations": [
+    {
+      "a": "Age",
+      "b": "Billing Amount",
+      "corr": 0.0038
+    },
+    {
+      "a": "Billing Amount",
+      "b": "Room Number",
+      "corr": 0.0029
+    },
+    {
+      "a": "Age",
+      "b": "Room Number",
+      "corr": 0.0007
+    }
+  ]
+}

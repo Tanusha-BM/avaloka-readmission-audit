@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Technical report — Predict &#39;Test Results&#39;</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1b1f24;background:#f6f8fa}
+.wrap{max-width:960px;margin:0 auto;padding:32px}
+h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:28px 0 8px;border-bottom:1px solid #e1e4e8;padding-bottom:6px}
+.sub{color:#57606a;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:8px;padding:16px 20px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #eaecef}
+th{background:#f6f8fa} .kpi{display:inline-block;min-width:150px;margin:6px 18px 6px 0}
+.kpi .v{font-size:22px;font-weight:600} .kpi .l{color:#57606a;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pass{color:#1a7f37;font-weight:600}.warn{color:#9a6700;font-weight:600}.fail{color:#cf222e;font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#ddf4ff;color:#0969da}
+.muted{color:#57606a;font-size:13px} code{background:#eff1f3;padding:1px 5px;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>Technical report</h1>
+<p class="sub">Predict &#39;Test Results&#39; · mission <code>977db8e4751b</code></p>
+
+<h2>Dataset</h2>
+<div class="card"><p><code>app/sample_data/healthcare_dataset.csv</code> — 55500 rows × 15 cols
+(csv). Quality score <strong>88/100</strong>.
+SHA-256 <span class="muted">3ce69b02576bca32…</span></p></div>
+
+<h2>Schema &amp; distributions</h2>
+<div class="card"><table><tr><th>Column</th><th>Role</th><th>Dtype</th><th>Missing</th><th>Unique</th><th>Summary</th></tr>
+<tr><td>Name</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>49992</td>
+<td class="muted">top: DAvId muNoZ(3), Cody BurNett(2), roDNEy Shaw(2)</td></tr><tr><td>Age</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>77</td>
+<td class="muted">μ=51.5, σ=19.6,
+[13, 89], outliers=0
+</td></tr><tr><td>Gender</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: Male(27774), Female(27726)</td></tr><tr><td>Blood Type</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>8</td>
+<td class="muted">top: A-(6969), A+(6956), AB+(6947)</td></tr><tr><td>Medical Condition</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>6</td>
+<td class="muted">top: Arthritis(9308), Diabetes(9304), Hypertension(9245)</td></tr><tr><td>Date of Admission</td><td>datetime</td><td>object</td>
+<td>0.0%</td><td>1827</td>
+<td class="muted"></td></tr><tr><td>Doctor</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>40341</td>
+<td class="muted">top: Michael Smith(27), John Smith(22), Robert Smith(22)</td></tr><tr><td>Hospital</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>39876</td>
+<td class="muted">top: LLC Smith(44), Ltd Smith(39), Johnson PLC(38)</td></tr><tr><td>Insurance Provider</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>5</td>
+<td class="muted">top: Cigna(11249), Medicare(11154), UnitedHealthcare(11125)</td></tr><tr><td>Billing Amount</td><td>numeric</td><td>float64</td>
+<td>0.0%</td><td>50000</td>
+<td class="muted">μ=2.55e+04, σ=1.42e+04,
+[-2.01e+03, 5.28e+04], outliers=0
+</td></tr><tr><td>Room Number</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>400</td>
+<td class="muted">μ=301, σ=115,
+[101, 500], outliers=0
+</td></tr><tr><td>Admission Type</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">top: Elective(18655), Urgent(18576), Emergency(18269)</td></tr><tr><td>Discharge Date</td><td>datetime</td><td>object</td>
+<td>0.0%</td><td>1856</td>
+<td class="muted"></td></tr><tr><td>Medication</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>5</td>
+<td class="muted">top: Lipitor(11140), Ibuprofen(11127), Aspirin(11094)</td></tr><tr><td>Test Results</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">top: Abnormal(18627), Normal(18517), Inconclusive(18356)</td></tr></table></div>
+
+<h2>Strongest correlations</h2>
+<div class="card"><table><tr><th>A</th><th>B</th><th>|corr|</th></tr>
+<tr><td>Age</td><td>Billing Amount</td><td>0.0038</td></tr><tr><td>Billing Amount</td><td>Room Number</td><td>0.0029</td></tr><tr><td>Age</td><td>Room Number</td><td>0.0007</td></tr></table></div>
+<h2>Data quality issues</h2>
+<div class="card"><table><tr><th>Severity</th><th>Column</th><th>Issue</th></tr>
+<tr><td class="warn">medium</td>
+<td>—</td><td>534 duplicate rows (1.0%).</td></tr><tr><td class="warn">medium</td>
+<td>Name</td><td>49992 distinct values (90.1%).</td></tr></table>
+</div>
+
+<h2>Plan</h2>
+<div class="card"><p>Task: <strong>multiclass_classification</strong> — Categorical target with 3 classes.</p>
+<p>Split: <code>stratified_train_test</code> — Stratified split preserves class balance in train and test.</p>
+<p>Candidate algorithms: logistic_regression, random_forest, gradient_boosting</p>
+<p class="muted">Unconstrained budget; all candidate algorithms considered.</p>
+<p><strong>Hypotheses:</strong></p><ul><li>Identify which features most influence &#39;Test Results&#39; and quantify the effect.</li></ul></div>
+
+
+<h2>Model results</h2>
+<div class="card"><table><tr><th>Candidate</th><th>f1_macro</th><th>CV mean ± std</th><th>Train s</th><th>Latency ms</th></tr>
+<tr style="font-weight:600;background:#f0fff4">
+<td>random_forest</td><td>0.4121</td>
+<td>0.402 ± 0.008</td>
+<td>28.95</td><td>55.68</td></tr><tr >
+<td>gradient_boosting</td><td>0.2690</td>
+<td>0.281 ± 0.025</td>
+<td>28.23</td><td>36.20</td></tr><tr >
+<td>logistic_regression</td><td>0.2313</td>
+<td>0.266 ± 0.025</td>
+<td>6.92</td><td>30.89</td></tr></table><p>Selected: <strong>random_forest</strong>.</p></div>
+<h2>Validation</h2>
+<div class="card"><p>Verdict <span class="pass">PASS</span>,
+max safe deployment level 4.</p>
+<table><tr><th>Check</th><th>Status</th><th>Detail</th></tr>
+<tr><td>data_sufficiency</td><td class="pass">pass</td><td class="muted">~50 rows/feature suggests &gt;= 700 rows for 14 features.</td></tr><tr><td>target_leakage</td><td class="pass">pass</td><td class="muted">No feature is near-perfectly predictive of the target.</td></tr><tr><td>split_validity</td><td class="pass">pass</td><td class="muted">Used &#39;stratified_train_test&#39; (43972 train / 10994 test rows).</td></tr><tr><td>beats_baseline</td><td class="pass">pass</td><td class="muted">CV f1_macro 0.402 beats the most_frequent baseline (0.167) by more than fold noise.</td></tr><tr><td>stability</td><td class="pass">pass</td><td class="muted">CV f1_macro = 0.402 +/- 0.008 (stable).</td></tr><tr><td>overfitting</td><td class="pass">pass</td><td class="muted">Holdout and CV scores are consistent.</td></tr></table></div>
+
+<p class="muted">Reproduce with <code>analysis.py</code> / <code>analysis.ipynb</code>; see <code>lineage.json</code> and <code>environment.lock</code>.</p>
+</div></body></html>

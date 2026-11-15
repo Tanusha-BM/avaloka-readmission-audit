@@ -1,0 +1,77 @@
+Avaloka  Hi, I'm Avaloka — your data scientist. Point me at a dataset and tell me the decision you're trying to make, 
+and I'll take it from there.
+Avaloka  This one's compact — ~55,482 rows. I'll analyse the whole thing live, right now, nothing held back.
+Avaloka  Let me look… 55,482 rows across several columns. Give me a second to really see it.
+Avaloka  Cloning myself into 8 focused copies — each takes the part she's best at.
+  ✦ Ava-Scout sets off — she reads the schema, the distributions and the cracks.
+    ↩ Ava-Scout returns: Profiled 15 columns x 55500 rows; quality score 88/100 with 2 issues flagged.
+  ✦ Ava-Sampler sets off — she carves out a sample that still tells the truth.
+    ↩ Ava-Sampler returns: Working sample: 55,500 rows (none). 55,500 rows fits the live full-analysis lane; the full 
+dataset is used so no information is discarded.
+  ✦ Ava-Engineer sets off — she cleans and writes the pipeline so it's reproducible.
+    ↩ Ava-Engineer returns: Applied 2 documented transformations; wrote transformed_dataset.parquet (54966x15) + 
+reproducible analysis.py / analysis.ipynb.
+  ✦ Ava-Planner sets off — she decides the task, the split and what's worth computing.
+    ↩ Ava-Planner returns: Planned task='multiclass_classification' with 3 candidate(s); split='stratified_train_test'; 
+2 human approval gate(s).
+  ✦ Ava-Scientist sets off — she trains the contenders and picks the one to trust.
+    ↩ Ava-Scientist returns: Trained 3 candidate(s); selected 'random_forest' (f1_macro=0.4121).
+  ✦ Ava-Skeptic sets off — she tries to break the result before anyone else can.
+    ↩ Ava-Skeptic returns: Validation verdict='pass'; 6 checks; max safe deployment level 4.
+  ✦ Ava-FinOps sets off — she weighs every extra dollar of compute against the quality it buys.
+    ↩ Ava-FinOps returns: Cost-quality analysis across 3 candidate(s); recommended 'Maximum quality'.
+  ✦ Ava-Voice sets off — she writes it all up the way you'd want to read it.
+    ↩ Ava-Voice returns: Wrote executive & technical reports, assumptions, lineage, environment lock and README.
+Avaloka  All 8 copies are back. I'm merging what they found into one answer — together they did work that would have 
+taken a human team about 19.5 hours.
+
+Avaloka  Here's what jumped out at me:
+  Avaloka  Name leans hard on “DAvId muNoZ” (0% of rows) — that's a segment worth naming.
+
+What I found
+  • 534 duplicate rows (1.0%).
+  • 49992 distinct values (90.1%).
+  • Best model 'random_forest' scored 0.4121 f1_macro on holdout.
+  • Identify which features most influence 'Test Results' and quantify the effect.
+
+What to be careful about
+  • Estimated manual effort and value are heuristics pending customer calibration.
+
+Validation verdict: PASS; max safe deployment level 4/4
+
+            Avaloka clones activated (measured work units)             
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Clone / firefly     ┃ Replaces                ┃ Manual min ┃ Cost $ ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━┩
+│ data_scout          │ Data analyst            │        135 │ 0.0009 │
+│ sampling_specialist │ Data scientist          │         30 │ 0.0000 │
+│ data_engineer       │ Data engineer           │        210 │ 0.0005 │
+│ analysis_planner    │ Senior data scientist   │         60 │ 0.0000 │
+│ model_scientist     │ ML scientist            │        450 │ 0.1963 │
+│ validator           │ Model-risk specialist   │        120 │ 0.0001 │
+│ finops              │ Infrastructure engineer │         45 │ 0.0000 │
+│ reporter            │ Analyst / consultant    │        120 │ 0.0001 │
+└─────────────────────┴─────────────────────────┴────────────┴────────┘
+
+╭────────────────────────────────────────────╮
+│             Mission economics              │
+│ Mission duration               5.5 minutes │
+│ Estimated manual effort         19.5 hours │
+│ Human review required            1.8 hours │
+│ Avaloka compute cost                 $0.20 │
+│ Avaloka model/API cost               $0.00 │
+│ Avaloka mission charge               $0.00 │
+│ Total mission cost (Avaloka)         $0.20 │
+│ Human review cost                  $140.00 │
+│ Total customer cost                $140.20 │
+│ Estimated labor value created       $1,560 │
+│ Economic multiplier                  11.1x │
+╰────────────────────────────────────────────╯
+
+Deliverables → control-train
+  open control-train/executive_report.html   the decision summary
+  cat  control-train/README.md               findings and limitations
+  python control-train/analysis.py           reproduce this run
+Avaloka  All my copies are back and I've merged what they found. The model I trust most is random_forest (f1_macro 
+0.4121). That beats the trivial baseline (0.1675) by more than fold noise. My validation verdict is PASS. For the 
+record, that's about a 11.1x return on the effort you'd have spent.

@@ -1,0 +1,46 @@
+{
+  "goal": "What percentage of patients were readmitted within 30 days, and which factors are most associated with it?",
+  "kind": "correlation",
+  "status": "answered",
+  "scope": "Sample of 50,000 working rows",
+  "columns": [
+    "readmitted"
+  ],
+  "metrics": {
+    "pairs": [
+      {
+        "left": "encounter_id",
+        "right": "patient_nbr",
+        "r": 0.506655
+      },
+      {
+        "left": "time_in_hospital",
+        "right": "num_medications",
+        "r": 0.465141
+      },
+      {
+        "left": "num_procedures",
+        "right": "num_medications",
+        "r": 0.384738
+      },
+      {
+        "left": "time_in_hospital",
+        "right": "num_lab_procedures",
+        "r": 0.318119
+      },
+      {
+        "left": "num_lab_procedures",
+        "right": "num_medications",
+        "r": 0.26913
+      }
+    ]
+  },
+  "findings": [
+    "encounter_id and patient_nbr: Pearson r=0.507.",
+    "time_in_hospital and num_medications: Pearson r=0.465.",
+    "num_procedures and num_medications: Pearson r=0.385.",
+    "time_in_hospital and num_lab_procedures: Pearson r=0.318.",
+    "num_lab_procedures and num_medications: Pearson r=0.269.",
+    "Correlation alone does not establish causation."
+  ]
+}

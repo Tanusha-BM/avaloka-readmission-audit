@@ -1,0 +1,153 @@
+{
+  "mission_id": "977db8e4751b",
+  "kind": "train",
+  "started_at_epoch": 1794664926.0176237,
+  "source": {
+    "path": "app/sample_data/healthcare_dataset.csv",
+    "sha256": "3ce69b02576bca329e39eb46ca5f39f895e69ce085ed90274bcef99ccbdbb3d8",
+    "format": "csv"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "avaloka_mission_id": "977db8e4751b"
+  },
+  "transformations": [
+    {
+      "op": "drop_duplicate_rows",
+      "rows_removed": 534
+    },
+    {
+      "op": "strip_whitespace",
+      "columns": [
+        "Name",
+        "Gender",
+        "Blood Type",
+        "Medical Condition",
+        "Date of Admission",
+        "Doctor",
+        "Hospital",
+        "Insurance Provider",
+        "Admission Type",
+        "Discharge Date",
+        "Medication",
+        "Test Results"
+      ]
+    }
+  ],
+  "work_units": [
+    {
+      "firefly": "data_scout",
+      "human_role": "Data analyst",
+      "output": "Profiled 15 columns x 55500 rows; quality score 88/100 with 2 issues flagged.",
+      "manual_minutes": 135,
+      "compute_cost_usd": 0.000893,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 1.4889,
+      "notes": "",
+      "metadata": {
+        "quality_score": 88,
+        "n_issues": 2
+      }
+    },
+    {
+      "firefly": "sampling_specialist",
+      "human_role": "Data scientist",
+      "output": "Working sample: 55,500 rows (none). 55,500 rows fits the live full-analysis lane; the full dataset is used so no information is discarded.",
+      "manual_minutes": 30.0,
+      "compute_cost_usd": 2e-06,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0035,
+      "notes": "",
+      "metadata": {
+        "sampled": false,
+        "strategy": "none"
+      }
+    },
+    {
+      "firefly": "data_engineer",
+      "human_role": "Data engineer",
+      "output": "Applied 2 documented transformations; wrote transformed_dataset.parquet (54966x15) + reproducible analysis.py / analysis.ipynb.",
+      "manual_minutes": 210,
+      "compute_cost_usd": 0.000485,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.8086,
+      "notes": "",
+      "metadata": {
+        "n_transformations": 2
+      }
+    },
+    {
+      "firefly": "analysis_planner",
+      "human_role": "Senior data scientist",
+      "output": "Planned task='multiclass_classification' with 3 candidate(s); split='stratified_train_test'; 2 human approval gate(s).",
+      "manual_minutes": 60.0,
+      "compute_cost_usd": 1.5e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0247,
+      "notes": "",
+      "metadata": {
+        "task": "multiclass_classification",
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "model_scientist",
+      "human_role": "ML scientist",
+      "output": "Trained 3 candidate(s); selected 'random_forest' (f1_macro=0.4121).",
+      "manual_minutes": 450,
+      "compute_cost_usd": 0.196289,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 327.1486,
+      "notes": "",
+      "metadata": {
+        "selected": "random_forest",
+        "score": 0.4121,
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "validator",
+      "human_role": "Model-risk specialist",
+      "output": "Validation verdict='pass'; 6 checks; max safe deployment level 4.",
+      "manual_minutes": 120,
+      "compute_cost_usd": 0.000146,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.2428,
+      "notes": "",
+      "metadata": {
+        "verdict": "pass",
+        "max_level": 4
+      }
+    },
+    {
+      "firefly": "finops",
+      "human_role": "Infrastructure engineer",
+      "output": "Cost-quality analysis across 3 candidate(s); recommended 'Maximum quality'.",
+      "manual_minutes": 45.0,
+      "compute_cost_usd": 0.0,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0008,
+      "notes": "",
+      "metadata": {
+        "recommended": "Maximum quality"
+      }
+    }
+  ],
+  "outputs": [
+    "analysis.ipynb",
+    "analysis.py",
+    "assumptions.yaml",
+    "cost_quality.json",
+    "data_quality.json",
+    "evaluation_report.html",
+    "executive_report.html",
+    "model_card.md",
+    "planner_graph.json",
+    "technical_report.html",
+    "transformed_dataset.parquet",
+    "validation_report.json",
+    "workload.json"
+  ]
+}

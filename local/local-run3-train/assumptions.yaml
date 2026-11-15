@@ -1,0 +1,77 @@
+mission:
+  id: ab72e03f35a0
+  goal: Predict 'readmit_30d'
+  kind: train
+sampling:
+  sampled: true
+  reason: 101,766 rows exceeds 100,000; a stratified sample of 50,000 rows (seed=42)
+    gives a representative, reproducible working set.
+  n_input_rows: 101766
+  n_working_rows: 50000
+  strategy: stratified
+  stratify_by: readmit_30d
+transformations:
+- op: drop_constant_columns
+  columns:
+  - examide
+  - citoglipton
+- op: strip_whitespace
+  columns:
+  - race
+  - gender
+  - age
+  - weight
+  - payer_code
+  - medical_specialty
+  - diag_1
+  - diag_2
+  - diag_3
+  - max_glu_serum
+  - A1Cresult
+  - metformin
+  - repaglinide
+  - nateglinide
+  - chlorpropamide
+  - glimepiride
+  - acetohexamide
+  - glipizide
+  - glyburide
+  - tolbutamide
+  - pioglitazone
+  - rosiglitazone
+  - acarbose
+  - miglitol
+  - troglitazone
+  - tolazamide
+  - insulin
+  - glyburide-metformin
+  - glipizide-metformin
+  - glimepiride-pioglitazone
+  - metformin-rosiglitazone
+  - metformin-pioglitazone
+  - change
+  - diabetesMed
+task_choice:
+  task: binary_classification
+  reason: Target has exactly 2 classes.
+split:
+  strategy: stratified_train_test
+  test_size: 0.2
+  reason: Stratified split preserves class balance in train and test.
+human_approval_gates:
+- Confirm the target and metric match the intended decision.
+- Approve the model before any Level 4 (production) deployment.
+refuse_if:
+- Target leakage is detected and unresolved.
+- Data is insufficient for a stable estimate of the chosen metric.
+- A requested deployment latency cannot be met by any candidate.
+data_quality_issues:
+- severity: low
+  column: examide
+  kind: constant_column
+  detail: Column has a single value; no predictive content.
+- severity: low
+  column: citoglipton
+  kind: constant_column
+  detail: Column has a single value; no predictive content.
+deferred_decisions: []

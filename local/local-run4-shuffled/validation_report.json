@@ -1,0 +1,47 @@
+{
+  "verdict": "fail",
+  "max_safe_deployment_level": 1,
+  "checks": [
+    {
+      "name": "data_sufficiency",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "~50 rows/feature suggests >= 2350 rows for 47 features."
+    },
+    {
+      "name": "target_leakage",
+      "status": "pass",
+      "severity": "high",
+      "detail": "No feature is near-perfectly predictive of the target."
+    },
+    {
+      "name": "split_validity",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "Used 'stratified_train_test' (40000 train / 10000 test rows)."
+    },
+    {
+      "name": "beats_baseline",
+      "status": "fail",
+      "severity": "high",
+      "detail": "CV roc_auc 0.506 does not beat the prior baseline (0.500). The model has found nothing the baseline had not."
+    },
+    {
+      "name": "stability",
+      "status": "pass",
+      "severity": "medium",
+      "detail": "CV roc_auc = 0.506 +/- 0.006 (stable)."
+    },
+    {
+      "name": "overfitting",
+      "status": "pass",
+      "severity": "low",
+      "detail": "Holdout and CV scores are consistent."
+    }
+  ],
+  "leakage": [],
+  "blocking_issues": [
+    "CV roc_auc 0.506 does not beat the prior baseline (0.500). The model has found nothing the baseline had not."
+  ],
+  "note": "This is the technical safety ceiling. Production (Level 4) additionally requires explicit human approval at deploy time; Avaloka never auto-promotes."
+}

@@ -1,0 +1,85 @@
+Avaloka  Hi, I'm Avaloka — your data scientist. Point me at a dataset and tell me the decision you're trying to make, 
+and I'll take it from there.
+Avaloka  This is sizeable — ~101,892 rows. I'll give you a statistically honest sampled read immediately, and when you 
+want the whole dataset I can run the full pass as a swarm on Apache Ray (`avaloka batch`).
+Avaloka  Let me look… 101,892 rows across several columns. Give me a second to really see it.
+Avaloka  Cloning myself into 8 focused copies — each takes the part she's best at.
+  ✦ Ava-Scout sets off — she reads the schema, the distributions and the cracks.
+    ↩ Ava-Scout returns: Profiled 50 columns x 101766 rows; quality score 96/100 with 2 issues flagged.
+  ✦ Ava-Sampler sets off — she carves out a sample that still tells the truth.
+/home/reethu/avaloka/avaloka/fireflies/sampling_specialist.py:60: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  .apply(lambda g: g.sample(frac=frac, random_state=42))
+    ↩ Ava-Sampler returns: Working sample: 50,000 rows (stratified). 101,766 rows exceeds 100,000; a stratified sample 
+of 50,000 rows (seed=42) gives a representative, reproducible working set.
+  ✦ Ava-Engineer sets off — she cleans and writes the pipeline so it's reproducible.
+    ↩ Ava-Engineer returns: Applied 2 documented transformations; wrote transformed_dataset.parquet (50000x48) + 
+reproducible analysis.py / analysis.ipynb.
+  ✦ Ava-Planner sets off — she decides the task, the split and what's worth computing.
+    ↩ Ava-Planner returns: Planned task='binary_classification' with 3 candidate(s); split='stratified_train_test'; 2 
+human approval gate(s).
+  ✦ Ava-Scientist sets off — she trains the contenders and picks the one to trust.
+    ↩ Ava-Scientist returns: Trained 3 candidate(s); selected 'gradient_boosting' (roc_auc=0.6561).
+  ✦ Ava-Skeptic sets off — she tries to break the result before anyone else can.
+    ↩ Ava-Skeptic returns: Validation verdict='pass'; 6 checks; max safe deployment level 4.
+  ✦ Ava-FinOps sets off — she weighs every extra dollar of compute against the quality it buys.
+    ↩ Ava-FinOps returns: Cost-quality analysis across 3 candidate(s); recommended 'Maximum quality'.
+  ✦ Ava-Voice sets off — she writes it all up the way you'd want to read it.
+    ↩ Ava-Voice returns: Wrote executive & technical reports, assumptions, lineage, environment lock and README.
+Avaloka  All 8 copies are back. I'm merging what they found into one answer — together they did work that would have 
+taken a human team about 30.0 hours.
+
+Avaloka  Here's what jumped out at me:
+  Avaloka  I can already feel a pull between encounter_id and patient_nbr — they move together (|corr| 0.512).
+  Avaloka  race leans hard on “Caucasian” (75% of rows) — that's a segment worth naming.
+  Avaloka  admission_type_id is skewed (skew 1.592) with 341 outliers — I'll be careful not to let a few extreme values 
+run the show.
+  Avaloka  I'm treating encounter_id as identifiers, not signal — they'd only fool a careless model.
+
+What I found
+  • 'encounter_id' and 'patient_nbr' are strongly associated (|corr|=0.512).
+  • Column has a single value; no predictive content.
+  • Column has a single value; no predictive content.
+  • Best model 'gradient_boosting' scored 0.6561 roc_auc on holdout.
+  • 'encounter_id' and 'patient_nbr' move together (|corr|=0.512); consider redundancy or a shared driver.
+
+What to be careful about
+  • Estimated manual effort and value are heuristics pending customer calibration.
+
+Validation verdict: PASS; max safe deployment level 4/4
+
+            Avaloka clones activated (measured work units)             
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Clone / firefly     ┃ Replaces                ┃ Manual min ┃ Cost $ ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━┩
+│ data_scout          │ Data analyst            │        345 │ 0.0032 │
+│ sampling_specialist │ Data scientist          │         30 │ 0.0001 │
+│ data_engineer       │ Data engineer           │        490 │ 0.0006 │
+│ analysis_planner    │ Senior data scientist   │         60 │ 0.0000 │
+│ model_scientist     │ ML scientist            │        450 │ 0.1331 │
+│ validator           │ Model-risk specialist   │        260 │ 0.0002 │
+│ finops              │ Infrastructure engineer │         45 │ 0.0000 │
+│ reporter            │ Analyst / consultant    │        120 │ 0.0000 │
+└─────────────────────┴─────────────────────────┴────────────┴────────┘
+
+╭────────────────────────────────────────────╮
+│             Mission economics              │
+│ Mission duration               3.8 minutes │
+│ Estimated manual effort         30.0 hours │
+│ Human review required            2.7 hours │
+│ Avaloka compute cost                 $0.14 │
+│ Avaloka model/API cost               $0.00 │
+│ Avaloka mission charge               $0.00 │
+│ Total mission cost (Avaloka)         $0.14 │
+│ Human review cost                  $216.00 │
+│ Total customer cost                $216.14 │
+│ Estimated labor value created       $2,400 │
+│ Economic multiplier                  11.1x │
+╰────────────────────────────────────────────╯
+
+Deliverables → local-run3-train
+  open local-run3-train/executive_report.html   the decision summary
+  cat  local-run3-train/README.md               findings and limitations
+  python local-run3-train/analysis.py           reproduce this run
+Avaloka  All my copies are back and I've merged what they found. The model I trust most is gradient_boosting (roc_auc 
+0.6561). That beats the trivial baseline (0.5000) by more than fold noise. My validation verdict is PASS. For the 
+record, that's about a 11.1x return on the effort you'd have spent.

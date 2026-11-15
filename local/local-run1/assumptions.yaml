@@ -1,0 +1,77 @@
+mission:
+  id: 71c1550397ba
+  goal: What percentage of patients were readmitted within 30 days, and which factors
+    are most associated with it?
+  kind: analyze
+sampling:
+  sampled: true
+  reason: 101,766 rows exceeds 100,000; a random sample of 50,000 rows (seed=42) gives
+    a representative, reproducible working set.
+  n_input_rows: 101766
+  n_working_rows: 50000
+  strategy: random
+  stratify_by: null
+transformations:
+- op: drop_constant_columns
+  columns:
+  - examide
+  - citoglipton
+- op: strip_whitespace
+  columns:
+  - race
+  - gender
+  - age
+  - weight
+  - payer_code
+  - medical_specialty
+  - diag_1
+  - diag_2
+  - diag_3
+  - max_glu_serum
+  - A1Cresult
+  - metformin
+  - repaglinide
+  - nateglinide
+  - chlorpropamide
+  - glimepiride
+  - acetohexamide
+  - glipizide
+  - glyburide
+  - tolbutamide
+  - pioglitazone
+  - rosiglitazone
+  - acarbose
+  - miglitol
+  - troglitazone
+  - tolazamide
+  - insulin
+  - glyburide-metformin
+  - glipizide-metformin
+  - glimepiride-pioglitazone
+  - metformin-rosiglitazone
+  - metformin-pioglitazone
+  - change
+  - diabetesMed
+  - readmitted
+task_choice:
+  task: exploratory_analysis
+  reason: No --target supplied; mission is analysis-only.
+split:
+  strategy: none
+  reason: Analysis-only mission; no model split required.
+human_approval_gates:
+- Confirm the target and metric match the intended decision.
+refuse_if:
+- Target leakage is detected and unresolved.
+- Data is insufficient for a stable estimate of the chosen metric.
+- A requested deployment latency cannot be met by any candidate.
+data_quality_issues:
+- severity: low
+  column: examide
+  kind: constant_column
+  detail: Column has a single value; no predictive content.
+- severity: low
+  column: citoglipton
+  kind: constant_column
+  detail: Column has a single value; no predictive content.
+deferred_decisions: []

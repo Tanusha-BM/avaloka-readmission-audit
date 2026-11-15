@@ -1,0 +1,178 @@
+{
+  "mission_id": "6273dee9b7d5",
+  "kind": "train",
+  "started_at_epoch": 1794669597.5336647,
+  "source": {
+    "path": "diabetic_shuffled.csv",
+    "sha256": "f0f39b0cb8f540f44f7a660e21bd421a9c7144ce5912d9ca238be60ffa208138",
+    "format": "csv"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "avaloka_mission_id": "6273dee9b7d5"
+  },
+  "transformations": [
+    {
+      "op": "drop_constant_columns",
+      "columns": [
+        "examide",
+        "citoglipton"
+      ]
+    },
+    {
+      "op": "strip_whitespace",
+      "columns": [
+        "race",
+        "gender",
+        "age",
+        "weight",
+        "payer_code",
+        "medical_specialty",
+        "diag_1",
+        "diag_2",
+        "diag_3",
+        "max_glu_serum",
+        "A1Cresult",
+        "metformin",
+        "repaglinide",
+        "nateglinide",
+        "chlorpropamide",
+        "glimepiride",
+        "acetohexamide",
+        "glipizide",
+        "glyburide",
+        "tolbutamide",
+        "pioglitazone",
+        "rosiglitazone",
+        "acarbose",
+        "miglitol",
+        "troglitazone",
+        "tolazamide",
+        "insulin",
+        "glyburide-metformin",
+        "glipizide-metformin",
+        "glimepiride-pioglitazone",
+        "metformin-rosiglitazone",
+        "metformin-pioglitazone",
+        "change",
+        "diabetesMed"
+      ]
+    }
+  ],
+  "work_units": [
+    {
+      "firefly": "data_scout",
+      "human_role": "Data analyst",
+      "output": "Profiled 50 columns x 101766 rows; quality score 96/100 with 2 issues flagged.",
+      "manual_minutes": 345,
+      "compute_cost_usd": 0.00345,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 5.7502,
+      "notes": "",
+      "metadata": {
+        "quality_score": 96,
+        "n_issues": 2
+      }
+    },
+    {
+      "firefly": "sampling_specialist",
+      "human_role": "Data scientist",
+      "output": "Working sample: 50,000 rows (stratified). 101,766 rows exceeds 100,000; a stratified sample of 50,000 rows (seed=42) gives a representative, reproducible working set.",
+      "manual_minutes": 30.0,
+      "compute_cost_usd": 0.000102,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.1701,
+      "notes": "",
+      "metadata": {
+        "sampled": true,
+        "strategy": "stratified"
+      }
+    },
+    {
+      "firefly": "data_engineer",
+      "human_role": "Data engineer",
+      "output": "Applied 2 documented transformations; wrote transformed_dataset.parquet (50000x48) + reproducible analysis.py / analysis.ipynb.",
+      "manual_minutes": 490,
+      "compute_cost_usd": 0.000748,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 1.2475,
+      "notes": "",
+      "metadata": {
+        "n_transformations": 2
+      }
+    },
+    {
+      "firefly": "analysis_planner",
+      "human_role": "Senior data scientist",
+      "output": "Planned task='binary_classification' with 3 candidate(s); split='stratified_train_test'; 2 human approval gate(s).",
+      "manual_minutes": 60.0,
+      "compute_cost_usd": 3e-06,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0042,
+      "notes": "",
+      "metadata": {
+        "task": "binary_classification",
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "model_scientist",
+      "human_role": "ML scientist",
+      "output": "Trained 3 candidate(s); selected 'random_forest' (roc_auc=0.5107).",
+      "manual_minutes": 450,
+      "compute_cost_usd": 0.14737,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 245.6172,
+      "notes": "",
+      "metadata": {
+        "selected": "random_forest",
+        "score": 0.5107,
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "validator",
+      "human_role": "Model-risk specialist",
+      "output": "Validation verdict='fail'; 6 checks; max safe deployment level 1.",
+      "manual_minutes": 260,
+      "compute_cost_usd": 0.0002,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.3339,
+      "notes": "",
+      "metadata": {
+        "verdict": "fail",
+        "max_level": 1
+      }
+    },
+    {
+      "firefly": "finops",
+      "human_role": "Infrastructure engineer",
+      "output": "Cost-quality analysis across 3 candidate(s); recommended 'Economical'.",
+      "manual_minutes": 45.0,
+      "compute_cost_usd": 0.0,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0007,
+      "notes": "",
+      "metadata": {
+        "recommended": "Economical"
+      }
+    }
+  ],
+  "outputs": [
+    "analysis.ipynb",
+    "analysis.py",
+    "assumptions.yaml",
+    "cost_quality.json",
+    "data_quality.json",
+    "evaluation_report.html",
+    "executive_report.html",
+    "model_card.md",
+    "planner_graph.json",
+    "technical_report.html",
+    "transformed_dataset.parquet",
+    "validation_report.json",
+    "workload.json"
+  ]
+}

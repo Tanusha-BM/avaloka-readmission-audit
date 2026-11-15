@@ -1,0 +1,75 @@
+{
+  "task": "multiclass_classification",
+  "metric": "f1_macro",
+  "baseline_score": 0.16746129046905509,
+  "baseline_strategy": "most_frequent",
+  "beats_baseline": true,
+  "n_train": 43972,
+  "n_test": 10994,
+  "holdout_test_size": 0.2,
+  "feature_columns": [
+    "Name",
+    "Age",
+    "Gender",
+    "Blood Type",
+    "Medical Condition",
+    "Date of Admission",
+    "Doctor",
+    "Hospital",
+    "Insurance Provider",
+    "Billing Amount",
+    "Room Number",
+    "Admission Type",
+    "Discharge Date",
+    "Medication"
+  ],
+  "candidates": [
+    {
+      "name": "random_forest",
+      "algorithm": "random_forest",
+      "primary_metric": "f1_macro",
+      "primary_score": 0.41205043710198347,
+      "metrics": {
+        "accuracy": 0.42841549936328904,
+        "f1_macro": 0.41205043710198347
+      },
+      "cv_mean": 0.402475021474494,
+      "cv_std": 0.008335904786039057,
+      "train_seconds": 28.949276671000007,
+      "inference_ms_per_1k": 55.679
+    },
+    {
+      "name": "gradient_boosting",
+      "algorithm": "gradient_boosting",
+      "primary_metric": "f1_macro",
+      "primary_score": 0.26895608716613956,
+      "metrics": {
+        "accuracy": 0.3334546116063307,
+        "f1_macro": 0.26895608716613956
+      },
+      "cv_mean": 0.281341038166422,
+      "cv_std": 0.02487242669771288,
+      "train_seconds": 28.229985568000302,
+      "inference_ms_per_1k": 36.195
+    },
+    {
+      "name": "logistic_regression",
+      "algorithm": "logistic_regression",
+      "primary_metric": "f1_macro",
+      "primary_score": 0.2313422156254679,
+      "metrics": {
+        "accuracy": 0.3342732399490631,
+        "f1_macro": 0.2313422156254679
+      },
+      "cv_mean": 0.26603384617371084,
+      "cv_std": 0.025385884108070158,
+      "train_seconds": 6.915717297999436,
+      "inference_ms_per_1k": 30.886
+    }
+  ],
+  "selected": "random_forest",
+  "selected_metrics": {
+    "accuracy": 0.42841549936328904,
+    "f1_macro": 0.41205043710198347
+  }
+}

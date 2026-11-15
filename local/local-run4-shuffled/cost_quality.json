@@ -1,0 +1,63 @@
+{
+  "options": {
+    "Economical": {
+      "candidate": "logistic_regression",
+      "validation_score": 0.5106,
+      "metric": "roc_auc",
+      "training_cost_usd": 0.0001,
+      "api_latency_ms": 12.84,
+      "est_monthly_serving_usd": 35.98
+    },
+    "Balanced": {
+      "candidate": "logistic_regression",
+      "validation_score": 0.5106,
+      "metric": "roc_auc",
+      "training_cost_usd": 0.0001,
+      "api_latency_ms": 12.84,
+      "est_monthly_serving_usd": 35.98
+    },
+    "Maximum quality": {
+      "candidate": "random_forest",
+      "validation_score": 0.5107,
+      "metric": "roc_auc",
+      "training_cost_usd": 0.0009,
+      "api_latency_ms": 37.15,
+      "est_monthly_serving_usd": 70.01
+    }
+  },
+  "all_candidates": [
+    {
+      "candidate": "random_forest",
+      "validation_score": 0.5107,
+      "metric": "roc_auc",
+      "training_cost_usd": 0.0009,
+      "api_latency_ms": 37.15,
+      "est_monthly_serving_usd": 70.01
+    },
+    {
+      "candidate": "logistic_regression",
+      "validation_score": 0.5106,
+      "metric": "roc_auc",
+      "training_cost_usd": 0.0001,
+      "api_latency_ms": 12.84,
+      "est_monthly_serving_usd": 35.98
+    },
+    {
+      "candidate": "gradient_boosting",
+      "validation_score": 0.506,
+      "metric": "roc_auc",
+      "training_cost_usd": 0.0006,
+      "api_latency_ms": 15.47,
+      "est_monthly_serving_usd": 39.66
+    }
+  ],
+  "recommendation": {
+    "choice": "Economical",
+    "rationale": "Higher-cost models add negligible quality; the Economical option is the rational default."
+  },
+  "assumptions": {
+    "cpu_usd_per_hour": 0.12,
+    "serving_base_usd": 18.0,
+    "serving_latency_usd_per_ms": 1.4
+  }
+}

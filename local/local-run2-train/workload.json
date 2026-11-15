@@ -1,0 +1,9 @@
+{
+  "lane": "sampled_online",
+  "n_rows": 101440,
+  "n_bytes": 18184277,
+  "estimated": true,
+  "rationale": "101,440 rows / 17.3 MB is large for instant full analysis; a stratified sample gives a faithful answer now.",
+  "spoken": "This is sizeable \u2014 ~101,440 rows. I'll give you a statistically honest sampled read immediately, and when you want the whole dataset I can run the full pass as a swarm on Apache Ray (`avaloka batch`).",
+  "recommend_batch": true
+}

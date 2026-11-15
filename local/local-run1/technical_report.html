@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Technical report — What percentage of patients were readmitted within 30 days, and which factors are most associated with it?</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1b1f24;background:#f6f8fa}
+.wrap{max-width:960px;margin:0 auto;padding:32px}
+h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:28px 0 8px;border-bottom:1px solid #e1e4e8;padding-bottom:6px}
+.sub{color:#57606a;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:8px;padding:16px 20px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #eaecef}
+th{background:#f6f8fa} .kpi{display:inline-block;min-width:150px;margin:6px 18px 6px 0}
+.kpi .v{font-size:22px;font-weight:600} .kpi .l{color:#57606a;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pass{color:#1a7f37;font-weight:600}.warn{color:#9a6700;font-weight:600}.fail{color:#cf222e;font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#ddf4ff;color:#0969da}
+.muted{color:#57606a;font-size:13px} code{background:#eff1f3;padding:1px 5px;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>Technical report</h1>
+<p class="sub">What percentage of patients were readmitted within 30 days, and which factors are most associated with it? · mission <code>71c1550397ba</code></p>
+
+<h2>Dataset</h2>
+<div class="card"><p><code>diabetic_data.csv</code> — 101766 rows × 50 cols
+(csv). Quality score <strong>96/100</strong>.
+SHA-256 <span class="muted">0689e7ec031237dc…</span></p></div>
+
+<h2>Schema &amp; distributions</h2>
+<div class="card"><table><tr><th>Column</th><th>Role</th><th>Dtype</th><th>Missing</th><th>Unique</th><th>Summary</th></tr>
+<tr><td>encounter_id</td><td>id</td><td>int64</td>
+<td>0.0%</td><td>101766</td>
+<td class="muted">top: 2278392(1), 149190(1), 64410(1)</td></tr><tr><td>patient_nbr</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>71518</td>
+<td class="muted">μ=5.43e+07, σ=3.87e+07,
+[135, 1.9e+08], outliers=247
+</td></tr><tr><td>race</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>6</td>
+<td class="muted">top: Caucasian(76099), AfricanAmerican(19210), ?(2273)</td></tr><tr><td>gender</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">top: Female(54708), Male(47055), Unknown/Invalid(3)</td></tr><tr><td>age</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>10</td>
+<td class="muted">top: [70-80)(26068), [60-70)(22483), [50-60)(17256)</td></tr><tr><td>weight</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>10</td>
+<td class="muted">top: ?(98569), [75-100)(1336), [50-75)(897)</td></tr><tr><td>admission_type_id</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>8</td>
+<td class="muted">μ=2.02, σ=1.45,
+[1, 8], outliers=341
+</td></tr><tr><td>discharge_disposition_id</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>26</td>
+<td class="muted">μ=3.72, σ=5.28,
+[1, 28], outliers=9818
+</td></tr><tr><td>admission_source_id</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>17</td>
+<td class="muted">μ=5.75, σ=4.06,
+[1, 25], outliers=6956
+</td></tr><tr><td>time_in_hospital</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>14</td>
+<td class="muted">μ=4.4, σ=2.99,
+[1, 14], outliers=2252
+</td></tr><tr><td>payer_code</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>18</td>
+<td class="muted">top: ?(40256), MC(32439), HM(6274)</td></tr><tr><td>medical_specialty</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>73</td>
+<td class="muted">top: ?(49949), InternalMedicine(14635), Emergency/Trauma(7565)</td></tr><tr><td>num_lab_procedures</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>118</td>
+<td class="muted">μ=43.1, σ=19.7,
+[1, 132], outliers=143
+</td></tr><tr><td>num_procedures</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>7</td>
+<td class="muted">μ=1.34, σ=1.71,
+[0, 6], outliers=4954
+</td></tr><tr><td>num_medications</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>75</td>
+<td class="muted">μ=16, σ=8.13,
+[1, 81], outliers=2557
+</td></tr><tr><td>number_outpatient</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>39</td>
+<td class="muted">μ=0.369, σ=1.27,
+[0, 42], outliers=16739
+</td></tr><tr><td>number_emergency</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>33</td>
+<td class="muted">μ=0.198, σ=0.93,
+[0, 76], outliers=11383
+</td></tr><tr><td>number_inpatient</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>21</td>
+<td class="muted">μ=0.636, σ=1.26,
+[0, 21], outliers=7049
+</td></tr><tr><td>diag_1</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>717</td>
+<td class="muted">top: 428(6862), 414(6581), 786(4016)</td></tr><tr><td>diag_2</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>749</td>
+<td class="muted">top: 276(6752), 428(6662), 250(6071)</td></tr><tr><td>diag_3</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>790</td>
+<td class="muted">top: 250(11555), 401(8289), 276(5175)</td></tr><tr><td>number_diagnoses</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>16</td>
+<td class="muted">μ=7.42, σ=1.93,
+[1, 16], outliers=281
+</td></tr><tr><td>max_glu_serum</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: None(96420), Norm(2597), &gt;200(1485)</td></tr><tr><td>A1Cresult</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: None(84748), &gt;8(8216), Norm(4990)</td></tr><tr><td>metformin</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(81778), Steady(18346), Up(1067)</td></tr><tr><td>repaglinide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(100227), Steady(1384), Up(110)</td></tr><tr><td>nateglinide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(101063), Steady(668), Up(24)</td></tr><tr><td>chlorpropamide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(101680), Steady(79), Up(6)</td></tr><tr><td>glimepiride</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(96575), Steady(4670), Up(327)</td></tr><tr><td>acetohexamide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(101765), Steady(1)</td></tr><tr><td>glipizide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(89080), Steady(11356), Up(770)</td></tr><tr><td>glyburide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(91116), Steady(9274), Up(812)</td></tr><tr><td>tolbutamide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(101743), Steady(23)</td></tr><tr><td>pioglitazone</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(94438), Steady(6976), Up(234)</td></tr><tr><td>rosiglitazone</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(95401), Steady(6100), Up(178)</td></tr><tr><td>acarbose</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(101458), Steady(295), Up(10)</td></tr><tr><td>miglitol</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(101728), Steady(31), Down(5)</td></tr><tr><td>troglitazone</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(101763), Steady(3)</td></tr><tr><td>tolazamide</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">top: No(101727), Steady(38), Up(1)</td></tr><tr><td>examide</td><td>constant</td><td>object</td>
+<td>0.0%</td><td>1</td>
+<td class="muted"></td></tr><tr><td>citoglipton</td><td>constant</td><td>object</td>
+<td>0.0%</td><td>1</td>
+<td class="muted"></td></tr><tr><td>insulin</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(47383), Steady(30849), Down(12218)</td></tr><tr><td>glyburide-metformin</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>4</td>
+<td class="muted">top: No(101060), Steady(692), Up(8)</td></tr><tr><td>glipizide-metformin</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(101753), Steady(13)</td></tr><tr><td>glimepiride-pioglitazone</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(101765), Steady(1)</td></tr><tr><td>metformin-rosiglitazone</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(101764), Steady(2)</td></tr><tr><td>metformin-pioglitazone</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(101765), Steady(1)</td></tr><tr><td>change</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: No(54755), Ch(47011)</td></tr><tr><td>diabetesMed</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: Yes(78363), No(23403)</td></tr><tr><td>readmitted</td><td>categorical</td><td>object</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">top: NO(54864), &gt;30(35545), &lt;30(11357)</td></tr></table></div>
+
+<h2>Strongest correlations</h2>
+<div class="card"><table><tr><th>A</th><th>B</th><th>|corr|</th></tr>
+<tr><td>encounter_id</td><td>patient_nbr</td><td>0.512</td></tr><tr><td>time_in_hospital</td><td>num_medications</td><td>0.4661</td></tr><tr><td>num_procedures</td><td>num_medications</td><td>0.3858</td></tr><tr><td>time_in_hospital</td><td>num_lab_procedures</td><td>0.3185</td></tr><tr><td>num_lab_procedures</td><td>num_medications</td><td>0.2682</td></tr><tr><td>number_emergency</td><td>number_inpatient</td><td>0.2666</td></tr><tr><td>encounter_id</td><td>number_diagnoses</td><td>0.2651</td></tr><tr><td>num_medications</td><td>number_diagnoses</td><td>0.2615</td></tr><tr><td>patient_nbr</td><td>number_diagnoses</td><td>0.2268</td></tr><tr><td>time_in_hospital</td><td>number_diagnoses</td><td>0.2202</td></tr><tr><td>time_in_hospital</td><td>num_procedures</td><td>0.1915</td></tr><tr><td>discharge_disposition_id</td><td>time_in_hospital</td><td>0.1627</td></tr><tr><td>encounter_id</td><td>admission_type_id</td><td>0.159</td></tr><tr><td>num_lab_procedures</td><td>number_diagnoses</td><td>0.1528</td></tr><tr><td>admission_type_id</td><td>num_lab_procedures</td><td>0.1437</td></tr></table></div>
+<h2>Data quality issues</h2>
+<div class="card"><table><tr><th>Severity</th><th>Column</th><th>Issue</th></tr>
+<tr><td class="muted">low</td>
+<td>examide</td><td>Column has a single value; no predictive content.</td></tr><tr><td class="muted">low</td>
+<td>citoglipton</td><td>Column has a single value; no predictive content.</td></tr></table>
+</div>
+
+<h2>Plan</h2>
+<div class="card"><p>Task: <strong>exploratory_analysis</strong> — No --target supplied; mission is analysis-only.</p>
+<p>Split: <code>none</code> — Analysis-only mission; no model split required.</p>
+<p>Candidate algorithms: —</p>
+<p class="muted">Unconstrained budget; all candidate algorithms considered.</p>
+<p><strong>Hypotheses:</strong></p><ul><li>&#39;encounter_id&#39; and &#39;patient_nbr&#39; move together (|corr|=0.512); consider redundancy or a shared driver.</li><li>Surface the dominant segments and the variables that separate them.</li></ul></div>
+
+<h2>Goal-specific analysis</h2>
+<div class="card"><p><strong>correlation</strong> — answered
+· Sample of 50,000 working rows</p><ul><li>encounter_id and patient_nbr: Pearson r=0.507.</li><li>time_in_hospital and num_medications: Pearson r=0.465.</li><li>num_procedures and num_medications: Pearson r=0.385.</li><li>time_in_hospital and num_lab_procedures: Pearson r=0.318.</li><li>num_lab_procedures and num_medications: Pearson r=0.269.</li><li>Correlation alone does not establish causation.</li></ul>
+<p class="muted">Measured values and calculation details: <code>goal_analysis.json</code>.</p></div>
+
+<h2>Validation</h2>
+<div class="card"><p>Verdict <span class="pass">PASS</span>,
+max safe deployment level 1.</p>
+<table><tr><th>Check</th><th>Status</th><th>Detail</th></tr>
+<tr><td>data_sufficiency</td><td class="pass">pass</td><td class="muted">EDA needs only a modest sample.</td></tr></table></div>
+
+<p class="muted">Reproduce with <code>analysis.py</code> / <code>analysis.ipynb</code>; see <code>lineage.json</code> and <code>environment.lock</code>.</p>
+</div></body></html>

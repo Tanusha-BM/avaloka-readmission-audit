@@ -1,0 +1,63 @@
+{
+  "options": {
+    "Economical": {
+      "candidate": "logistic_regression",
+      "validation_score": 0.2313,
+      "metric": "f1_macro",
+      "training_cost_usd": 0.0002,
+      "api_latency_ms": 30.89,
+      "est_monthly_serving_usd": 61.24
+    },
+    "Balanced": {
+      "candidate": "gradient_boosting",
+      "validation_score": 0.269,
+      "metric": "f1_macro",
+      "training_cost_usd": 0.0009,
+      "api_latency_ms": 36.2,
+      "est_monthly_serving_usd": 68.67
+    },
+    "Maximum quality": {
+      "candidate": "random_forest",
+      "validation_score": 0.4121,
+      "metric": "f1_macro",
+      "training_cost_usd": 0.001,
+      "api_latency_ms": 55.68,
+      "est_monthly_serving_usd": 95.95
+    }
+  },
+  "all_candidates": [
+    {
+      "candidate": "random_forest",
+      "validation_score": 0.4121,
+      "metric": "f1_macro",
+      "training_cost_usd": 0.001,
+      "api_latency_ms": 55.68,
+      "est_monthly_serving_usd": 95.95
+    },
+    {
+      "candidate": "gradient_boosting",
+      "validation_score": 0.269,
+      "metric": "f1_macro",
+      "training_cost_usd": 0.0009,
+      "api_latency_ms": 36.2,
+      "est_monthly_serving_usd": 68.67
+    },
+    {
+      "candidate": "logistic_regression",
+      "validation_score": 0.2313,
+      "metric": "f1_macro",
+      "training_cost_usd": 0.0002,
+      "api_latency_ms": 30.89,
+      "est_monthly_serving_usd": 61.24
+    }
+  ],
+  "recommendation": {
+    "choice": "Maximum quality",
+    "rationale": "The quality gain justifies the additional serving cost for this objective."
+  },
+  "assumptions": {
+    "cpu_usd_per_hour": 0.12,
+    "serving_base_usd": 18.0,
+    "serving_latency_usd_per_ms": 1.4
+  }
+}

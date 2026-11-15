@@ -1,0 +1,111 @@
+{
+  "task": "binary_classification",
+  "metric": "roc_auc",
+  "baseline_score": 0.5,
+  "baseline_strategy": "prior",
+  "beats_baseline": true,
+  "n_train": 40000,
+  "n_test": 10000,
+  "holdout_test_size": 0.2,
+  "feature_columns": [
+    "patient_nbr",
+    "race",
+    "gender",
+    "age",
+    "weight",
+    "admission_type_id",
+    "discharge_disposition_id",
+    "admission_source_id",
+    "time_in_hospital",
+    "payer_code",
+    "medical_specialty",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "diag_1",
+    "diag_2",
+    "diag_3",
+    "number_diagnoses",
+    "max_glu_serum",
+    "A1Cresult",
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "glimepiride-pioglitazone",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone",
+    "change",
+    "diabetesMed"
+  ],
+  "candidates": [
+    {
+      "name": "gradient_boosting",
+      "algorithm": "gradient_boosting",
+      "primary_metric": "roc_auc",
+      "primary_score": 0.6560523106256829,
+      "metrics": {
+        "accuracy": 0.8894,
+        "f1": 0.02982456140350877,
+        "roc_auc": 0.6560523106256829
+      },
+      "cv_mean": 0.6692608500298267,
+      "cv_std": 0.004283726768795381,
+      "train_seconds": 18.13780851499996,
+      "inference_ms_per_1k": 15.429
+    },
+    {
+      "name": "random_forest",
+      "algorithm": "random_forest",
+      "primary_metric": "roc_auc",
+      "primary_score": 0.6304859305682642,
+      "metrics": {
+        "accuracy": 0.8883,
+        "f1": 0.005342831700801425,
+        "roc_auc": 0.6304859305682642
+      },
+      "cv_mean": 0.636595416498204,
+      "cv_std": 0.009162236236919374,
+      "train_seconds": 24.344989852999788,
+      "inference_ms_per_1k": 33.619
+    },
+    {
+      "name": "logistic_regression",
+      "algorithm": "logistic_regression",
+      "primary_metric": "roc_auc",
+      "primary_score": 0.6247311021061583,
+      "metrics": {
+        "accuracy": 0.8883,
+        "f1": 0.0362381363244176,
+        "roc_auc": 0.6247311021061583
+      },
+      "cv_mean": 0.6374329767319348,
+      "cv_std": 0.005642438043100225,
+      "train_seconds": 3.450345981999817,
+      "inference_ms_per_1k": 12.126
+    }
+  ],
+  "selected": "gradient_boosting",
+  "selected_metrics": {
+    "accuracy": 0.8894,
+    "f1": 0.02982456140350877,
+    "roc_auc": 0.6560523106256829
+  }
+}
