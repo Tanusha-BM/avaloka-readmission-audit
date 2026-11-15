@@ -261,3 +261,9 @@ Run with pandas 2.3.3 and scikit-learn 1.9.1 (saved as `repro_string_na.py`).
 | [LOCAL] model run | `local/local-run3-train/`, `run3.log` |
 | [LOCAL] shuffled-label run | `local/local-run4-shuffled/`, `run4.log` |
 | [MINE] scripts | `check_key.py`, `step2.py`, `diag.py`, `final_check.py`, `make_binary*.py`, `make_shuffled.py`, `step7.py`, `repro_string_na.py` |
+
+## Note on model files
+Model pickles (model.pkl) are excluded because of GitHub's 100 MB limit. SHA-256 hashes of the audited files:
+
+control-train: 7DF000BE733B760670F64C56F771F1021532CCABB34A706F5B3A286DF09DBA83
+local-run4-shuffled: E9B73BA608DF6B73570F60590E58695932BC26369355659F29839401B7404FC6
