@@ -19,7 +19,7 @@ I asked Avaloka a real question, then checked its answers against numbers I comp
 - **A PASS verdict does not mean the model is useful.** For the model it selected, [LOCAL] reported PASS and "max safe deployment level 4/4". Yet the model's accuracy (0.889) equals the accuracy of always predicting "not readmitted" (0.888), and its F1 for the readmitted group is 0.03. Avaloka printed those numbers itself; the verdict did not use them.
 - **It correctly refuses to find signal in noise.** With the labels shuffled, [LOCAL] returned FAIL, "found nothing".
 - **My patient-leakage hypothesis was not supported.** Keeping the same patient on both sides of the train/test split did not inflate performance for this model.
-- **Found and isolated a reproducible crash.** Training failed on text columns with missing values. I traced it to scikit-learn's imputer receiving a pandas `NA`, proved it by a fix that makes the same data train, and wrote a 4-line reproduction.
+- **Reproduced a documented defect on real data and isolated its cause.** Training failed on text columns with missing values. The project's own test plan lists this as defect F1 (`docs/TEST_PLAN-CLI.md`, "fix before release"). I hit it independently on the UCI data, traced it to scikit-learn's imputer receiving a pandas `NA`, proved the cause with a change that makes the same data train, wrote a 4-line reproduction, and proposed the fix upstream as [pull request #104](https://github.com/guruvaidev/avaloka/pull/104).
 - **The hosted chat assistant answered none of my four factual questions**, although the answers were visible in the page's own cards. One reply wrongly said the dataset has no `weight` column.
 
 ## 2. Question and hypotheses
@@ -154,7 +154,9 @@ No meaningful inflation from the random split was seen (the by-patient result is
 
 With `readmit_30d` randomly shuffled, [LOCAL] best roc_auc was 0.5107 (CV 0.506 ± 0.006). Avaloka: "does not beat the trivial baseline ... it has found nothing". Verdict **FAIL, deployment level 1/4**; the `beats_baseline` check failed. The failure its README describes for an earlier version (noise certified as production-ready) did not appear.
 
-### 6.7 A reproducible training crash
+### 6.7 A reproducible training crash (documented upstream as F1)
+
+This is defect **F1** in the project's own `docs/TEST_PLAN-CLI.md`, pinned by a strict-xfail test and marked "fix before release". I did not know that when I hit it; I reproduced it independently on real data (UCI diabetes, 101,766 rows), where it also fails, and what I add is the isolation, the minimal reproduction and a proposed fix.
 
 [LOCAL] `avaloka train diabetic_binary.csv ...` stopped after profiling, sampling, cleaning and planning, with `TypeError: boolean value of NA is ambiguous`, reproduced twice (`local-run2-train`, `local-run2b-train`). The suggested remedy in the message (ragged rows or unusual encoding) did not match the cause.
 
@@ -196,6 +198,8 @@ For a decision such as targeting follow-up care for patients, Avaloka's computat
 4. Convert pandas `NA` in text columns before imputation, and make the error message name the real cause (6.7).
 5. Let the chat assistant read the displayed column cards, and phrase scope limits as limits ("I can't see that column here") instead of facts about the data (6.8).
 6. Keep Auto Insights stable between sessions for the same file, or explain why they change (6.9).
+
+**Contribution.** I turned recommendation 4 into a pull request: [guruvaidev/avaloka#104](https://github.com/guruvaidev/avaloka/pull/104), "fix(modeling): train on text columns that contain missing values (F1)". It adds one step to the categorical pipeline (`avaloka/modeling.py`), four regression tests that fail without the fix, flips the F1 strict-xfail test to a plain pass, and updates the test plan and changelog. On my branch the fast suite gives 330 passed, 2 skipped, 8 xfailed and 0 failed. The change was drafted with AI assistance and reviewed and run by me.
 
 ## 9. Limitations
 
@@ -261,9 +265,3 @@ Run with pandas 2.3.3 and scikit-learn 1.9.1 (saved as `repro_string_na.py`).
 | [LOCAL] model run | `local/local-run3-train/`, `run3.log` |
 | [LOCAL] shuffled-label run | `local/local-run4-shuffled/`, `run4.log` |
 | [MINE] scripts | `check_key.py`, `step2.py`, `diag.py`, `final_check.py`, `make_binary*.py`, `make_shuffled.py`, `step7.py`, `repro_string_na.py` |
-
-## Note on model files
-Model pickles (model.pkl) are excluded because of GitHub's 100 MB limit. SHA-256 hashes of the audited files:
-
-control-train: 7DF000BE733B760670F64C56F771F1021532CCABB34A706F5B3A286DF09DBA83
-local-run4-shuffled: E9B73BA608DF6B73570F60590E58695932BC26369355659F29839401B7404FC6
