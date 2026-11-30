@@ -41,7 +41,7 @@ UCI "Diabetes 130-US Hospitals for Years 1999–2008" (Strack et al., 2014): 101
 
 Modifications I made, for the model runs only (the original file was used for all other analyses):
 1. `make_binary.py` / `make_binary2.py`: new binary target `readmit_30d` (1 if `readmitted` is "<30"); original `readmitted` column removed so the model cannot see the answer.
-2. `make_binary2.py`: in `max_glu_serum` and `A1Cresult`, the text value `None` (which the dataset documentation uses for "test not performed") renamed to `NotMeasured`, so that it is not read as a missing value. See Section 6.7.
+2. `make_binary2.py`: in `max_glu_serum` and `A1Cresult`, the text value `None` (which the dataset documentation uses for "test not performed") is kept as a real value, renamed `NotMeasured`. My first script, `make_binary.py`, read the CSV with pandas' default parsing, which turns the text `None` into a missing value and wrote empty cells. That, not Avaloka, created the missing values that triggered the crash in Section 6.7 (corrected on 30 Nov 2026; see Section 11).
 3. `make_shuffled.py`: readmission labels randomly permuted (seed 42) for the negative control.
 
 ## 4. Method
@@ -105,15 +105,16 @@ One small inconsistency: the chat text printed "~101,617" and "~101,440" rows in
 |---|---|---|
 | `weight`: `?` is 96.9% of values, yet the Missing column shows **0%** (the column's own description says "mostly missing") | WEB | Column statistics, 09:16 |
 | `race` `?` 2.2%, Missing 0% | WEB | Column statistics, 09:16 |
-| Cleaned working set still contains `?`: `weight` 48,484 of 50,000 (97.0%), `race` 1,103, `payer_code` 19,655, `medical_specialty` 24,512, `diag_1/2/3` 6 / 165 / 677 | LOCAL | `diag.py` output |
-| `None` in `max_glu_serum` / `A1Cresult` becomes a missing value (47,412 and 41,684 of 50,000) | LOCAL | `diag.py` output |
+| In the cleaned working set of the training run on my prepared file, `?` is still present: `weight` 48,484 of 50,000 (97.0%), `race` 1,103, `payer_code` 19,655, `medical_specialty` 24,512, `diag_1/2/3` 6 / 165 / 677 | LOCAL | `diag.py` output |
+| On the original file the local loader keeps `None` as a label: 0 missing in `max_glu_serum` and `A1Cresult`, as its documentation describes. The 47,412 and 41,684 missing values in my first training run came from my own preparation script (pandas' default parsing turns `None` into a missing value), not from Avaloka | LOCAL | `load_dataset` check; `local-run1` vs `local-run2b-train` |
+| The hosted app does treat `None` in these two columns as empty (94.75% and 83.28%) | WEB | upload review, Column statistics |
 | `diag_2` and `diag_3` shown as "Number", 650 and 670 distinct values, medians 425 and 403. Converting the columns to numbers and ignoring non-numeric entries reproduces exactly 650 / 670 and 425.0 / 403.0 (the file really has 749 and 790 distinct values). Missing shown as 0% | WEB | Column statistics; `final_check.py` |
 | `diag_1`: the written insight says it ranges 3 to 999 "across 100,100 rows in the full file". That is 101,766 minus the 1,666 non-numeric entries I counted | WEB | `web-15-auto-insights-page-text.txt`; `final_check.py` |
 | The written summary warns "Weight and payer_code contain only '?' placeholders" and lists only `max_glu_serum` (94.8%) and `A1Cresult` (83.3%) as "more than 20% empty". "Only" is too strong (`weight` has 3.1% real values; `payer_code` was about 39% `?` in the local working set), and the Missing column still shows 0% | WEB | `web-15-auto-insights-page-text.txt`; Column statistics |
 | `patient_nbr`, an identifier, gets a histogram and a "median 45.51M", though its own card rates it "low value" | WEB | Auto Insights |
 | `admission_type_id`, `discharge_disposition_id`, `admission_source_id` classed "numeric" (they appear to be category codes) | LOCAL | `columns` command |
 
-Taken together, the pattern is that Avaloka's numbers treat the dataset's *explicit* placeholder `?` as a real category, while `None`, which in this dataset means "not measured", becomes a missing value. That is the reverse of what the dataset's coding implies. Its written summary does notice the `?` placeholders; the statistics and the Missing column just do not act on them. I did not test whether a sentinel-value option exists.
+Taken together: the hosted app treats the dataset's *explicit* placeholder `?` as a real category, while `None`, which in this dataset means "not measured", becomes a missing value. That is the reverse of what the dataset's coding implies. The local loader behaves differently: it keeps `None` as a label, as documented, and also keeps `?`. So the two editions disagree about `None`. The hosted written summary does notice the `?` placeholders; the statistics and the Missing column just do not act on them. I did not test whether a sentinel-value option exists.
 
 The hosted cleaning panel itself says its backend handling of duplicates, empty cells and original-file retention is "not confirmed". It is candid about what it does not know.
 
@@ -161,12 +162,12 @@ This is defect **F1** in the project's own `docs/TEST_PLAN-CLI.md`, pinned by a 
 [LOCAL] `avaloka train diabetic_binary.csv ...` stopped after profiling, sampling, cleaning and planning, with `TypeError: boolean value of NA is ambiguous`, reproduced twice (`local-run2-train`, `local-run2b-train`). The suggested remedy in the message (ragged rows or unusual encoding) did not match the cause.
 
 - The full traceback points to scikit-learn's `SimpleImputer` (`modeling.py` line 300, then `_object_dtype_isnan`).
-- Avaloka's cleaned data had 34 pandas `string` columns; in two of them (`max_glu_serum`, `A1Cresult`) the value `None` had become a pandas `NA`.
+- My prepared file had empty cells in `max_glu_serum` and `A1Cresult` (my first script's pandas parsing had turned `None` into missing values). Avaloka's cleaned data had 34 pandas `string` columns, and two of them held `<NA>`.
 - **Intervention:** renaming `None` to `NotMeasured` (Section 3) made the same data train successfully (`local-run3-train`).
 - **Minimal reproduction** (Appendix A): the same error from a four-row table.
 - **Control:** Avaloka's documented training example on its own sample data ran correctly (random forest, f1_macro 0.4121 vs baseline 0.1675, PASS), so training works in my environment.
 
-The quality score also differed between the analysis run (96/100, 2 issues) and the training run on the same data (72/100, 4 issues).
+The quality score also differed between the analysis run on the original file (96/100, 2 issues) and the training run on my prepared file (72/100, 4 issues). The two files differ, so this is not a like-for-like comparison.
 
 ### 6.8 The hosted chat assistant
 
@@ -206,7 +207,7 @@ For a decision such as targeting follow-up care for patients, Avaloka's computat
 - One dataset, one use case, one machine. Avaloka runs used a single seed; my independent model used three.
 - No significance testing; small differences (for example in 6.5) should not be over-read.
 - [WEB] evidence is a single session on 15 Nov 2026; [LOCAL] evidence is from 14 Nov 2026.
-- I changed the input for the model runs (Section 3) and chose the metric `roc_auc`. A different metric or input handling could change the verdict.
+- I changed the input for the model runs (Section 3) and chose the metric `roc_auc`. A different metric or input handling could change the verdict. An early version of my preparation script also altered the input unintentionally; I found and corrected this on 30 Nov 2026 (Section 11).
 - I did not evaluate the open-source scheduler, Ray swarm mode, the paid features, or deployment.
 - My independent model is not identical to Avaloka's, so the two sets of roc_auc scores are not directly comparable.
 
@@ -226,6 +227,7 @@ python step7.py            # independent split comparison (needs diabetic_binary
 - On 10 Nov 2026, before the hackathon window, I explored the hosted app on this dataset. That session shaped what I decided to test, but none of its screenshots are used as evidence here (they are in `website-10-nov-rehearsal/`).
 - On 14 Nov, hosted uploads failed with "Failed to persist session. Please retry." (22:27 and 23:04 IST) for this and other CSV files, and the support form showed an email-service error. I reported it by email and through support (reference #FC8F9BD8). The upload worked on 15 Nov at 09:05 IST. I did not diagnose the cause.
 - The organisers confirmed that running the open-source edition is acceptable if results are labelled by edition.
+- **Correction, 30 Nov 2026.** An earlier version of this report said the local edition turns `None` into a missing value. That was wrong: my own first preparation script did it (pandas' default CSV parsing), and the local loader on the original file reports 0 missing. I corrected Sections 3, 6.3 and 6.7. The crash itself (F1) is unaffected: any missing value in a text column triggers it.
 
 ## 12. References
 
