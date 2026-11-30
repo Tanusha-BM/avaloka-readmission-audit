@@ -213,6 +213,7 @@ For a decision such as targeting follow-up care for patients, Avaloka's computat
 
 ## 10. Reproducibility
 
+Reviewer Friendly report : https://drive.google.com/file/d/1UOoYj6tL1yagdmzpeevLrbTmQHxDg8XA/view?usp=sharing
 Everything is in this repository: `local/` holds the Avaloka output bundles (`local-run1`, `local-run2-train`, `local-run2b-train`, `local-run3-train`, `local-run4-shuffled`, `control-train`) and my scripts; `website/` holds the dated screenshots. Each Avaloka bundle contains its own generated `analysis.py`, lineage and validation files.
 
 ```
